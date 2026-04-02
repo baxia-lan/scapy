@@ -1,17 +1,13 @@
-"""
-Scapy packet manipulation library — BUILD.bazel added on claude branch.
+"""scapy Python wheel — migrated from rules/scapy.mk."""
 
-Migration status: Phase 1 Bazel migration.
-Build type: Python (third-party) — wrapped for use as Bazel dep
-"""
-
-load("@rules_python//python:defs.bzl", "py_library")
+load("//rules/bazel/wheel:wheel.bzl", "sonic_wheel")
 
 package(default_visibility = ["//visibility:public"])
 
-py_library(
-    name = "scapy",
-    srcs = glob(["**/*.py"], exclude = [".git/**", "**/*_test.py"]),
+sonic_wheel(
+    name = "scapy_wheel",
+    distribution = "scapy",
+    version = "2.5.0",
+    summary = "Scapy packet manipulation library.",
     visibility = ["//visibility:public"],
 )
-
